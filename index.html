@@ -1,29 +1,28 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鹿児島クリエイター体験DAY アンケート</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;background:linear-gradient(160deg,#ffe9f2,#fff7df 55%,#dff2ff);color:#2b2140;min-height:100vh}.wrap{max-width:720px;margin:auto;padding:22px 16px 48px;text-align:center}.badge{display:inline-block;background:#2b2140;color:#fff;font-weight:800;border-radius:999px;padding:8px 18px}h1{font-size:clamp(30px,7vw,44px);margin:16px 0 8px}.lead{font-size:19px;line-height:1.7;color:#5b4a73}.bar{height:16px;background:#fff;border-radius:999px;overflow:hidden;margin:20px 0 8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7aa8,#ffb84d);transition:.3s}.step{font-weight:800;color:#7a5af8}.card{background:#fff;border-radius:30px;padding:28px 20px;box-shadow:0 18px 44px rgba(43,33,64,.16);margin-top:14px;text-align:left}.q{font-size:clamp(26px,6vw,36px);line-height:1.4;margin:0 0 8px}.hint{color:#6b5b84;font-size:17px;line-height:1.6;margin:0 0 18px}textarea,input{width:100%;font:inherit;font-size:22px;border:3px solid #ffd1e0;border-radius:20px;padding:18px;background:#fff7fb}textarea{min-height:140px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.opt{font:inherit;font-size:28px;font-weight:900;border:3px solid #ffd1e0;background:#fff2f7;border-radius:24px;padding:28px 10px;cursor:pointer}.opt[aria-pressed=true]{background:#ffe3ee;border-color:#ff7aa8}.nav{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{font:inherit;font-size:22px;font-weight:900;border:0;border-radius:999px;padding:18px 24px;cursor:pointer;min-height:68px}.next{flex:1;background:linear-gradient(90deg,#ff7aa8,#ffb84d);color:#fff}.back{background:#fff;border:3px solid #e7e0f5}.skip{background:none;color:#6b5b84;text-decoration:underline;width:100%}.note{font-size:16px;line-height:1.7;color:#6b5b84;margin-top:18px;text-align:left}.big{font-size:72px;text-align:center}</style></head>
-<body><main class="wrap"><span class="badge">12/20 鹿児島クリエイター体験DAY</span><h1>アンケート</h1><p class="lead">今日はありがとうございました。<br>7つの質問に答えてください。入力は任意です。</p>
+<body><main class="wrap"><span class="badge">12/20 鹿児島クリエイター体験DAY</span><h1>アンケート</h1><p class="lead">今日はありがとうございました。<br>7つの質問すべてにお答えください。</p>
 <div class="bar"><i id="barFill"></i></div><div class="step" id="stepText"></div><section class="card" id="card"></section>
-<p class="note">いただいた情報は、体験会のご案内と今後のお知らせにだけ使います。答えたくない項目は飛ばせます。</p></main>
+<p class="note">いただいた情報は、体験会のご案内と今後のお知らせにだけ使います。</p></main>
 <script>
 const ENDPOINT="https://script.google.com/macros/s/AKfycbx_rFsjfm5GomqVbg3it9cMZ7YkflP6Zsc2ZBCAUiGQvxTJ5NFvDbp7p7w4ehNcWMlC/exec";
 const QUESTIONS=[
 {id:"best",type:"text",q:"今日一番楽しかったことは？",hint:"自由に書いてください。",placeholder:"例：自分のキャラクターが踊ったこと"},
-{id:"name",type:"input",inputType:"text",q:"お名前を教えてください",hint:"氏名を入力してください。任意です。",placeholder:"例：山田 花子",autocomplete:"name"},
-{id:"phone",type:"input",inputType:"tel",q:"電話番号を教えてください",hint:"任意です。",placeholder:"例：090-0000-0000",autocomplete:"tel"},
-{id:"address",type:"input",inputType:"text",q:"住所を教えてください",hint:"任意です。市区町村まででも大丈夫です。",placeholder:"例：鹿児島市〇〇町1-2-3",autocomplete:"street-address"},
-{id:"age",type:"input",inputType:"number",q:"年齢を教えてください",hint:"任意です。数字で入力してください。",placeholder:"例：25"},
-{id:"handbook",type:"single",q:"障害者手帳をお持ちですか？",hint:"どちらか選んでください。任意です。",options:["あり","なし"]},
-{id:"email",type:"input",inputType:"email",q:"メールアドレスを教えてください",hint:"任意です。お知らせをお送りします。",placeholder:"例：example@mail.com",autocomplete:"email"}];
+{id:"name",type:"input",inputType:"text",q:"お名前を教えてください",hint:"氏名を入力してください。",placeholder:"例：山田 花子",autocomplete:"name"},
+{id:"phone",type:"input",inputType:"tel",q:"電話番号を教えてください",hint:"",placeholder:"例：090-0000-0000",autocomplete:"tel"},
+{id:"address",type:"input",inputType:"text",q:"住所を教えてください",hint:"市区町村まででも大丈夫です。",placeholder:"例：鹿児島市〇〇町1-2-3",autocomplete:"street-address"},
+{id:"age",type:"input",inputType:"number",q:"年齢を教えてください",hint:"数字で入力してください。",placeholder:"例：25"},
+{id:"handbook",type:"single",q:"障害者手帳をお持ちですか？",hint:"どちらか選んでください。",options:["あり","なし"]},
+{id:"email",type:"input",inputType:"email",q:"メールアドレスを教えてください",hint:"お知らせをお送りします。",placeholder:"例：example@mail.com",autocomplete:"email"}];
 let index=0;const answers={};const card=document.getElementById("card");
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){const q=QUESTIONS[index];document.getElementById("barFill").style.width=Math.round(index/QUESTIONS.length*100)+"%";document.getElementById("stepText").textContent=(index+1)+" / "+QUESTIONS.length+" 問目";
 let body="";if(q.type==="text")body='<textarea id="free" placeholder="'+esc(q.placeholder)+'">'+esc(answers[q.id]||"")+'</textarea>';
 else if(q.type==="input")body='<input id="free" type="'+q.inputType+'" autocomplete="'+(q.autocomplete||"")+'" placeholder="'+esc(q.placeholder)+'" value="'+esc(answers[q.id]||"")+'">';
 else body='<div class="opts">'+q.options.map(o=>'<button type="button" class="opt" data-value="'+esc(o)+'" aria-pressed="'+String(answers[q.id]===o)+'">'+esc(o)+'</button>').join("")+'</div>';
-card.innerHTML='<h2 class="q">'+esc(q.q)+'</h2><p class="hint">'+esc(q.hint)+'</p>'+body+'<div class="nav">'+(index>0?'<button class="btn back" id="backBtn">もどる</button>':"")+'<button class="btn next" id="nextBtn">'+(index===QUESTIONS.length-1?"答えを送る":"次へ")+'</button><button class="btn skip" id="skipBtn">答えずに進む</button></div>';
+card.innerHTML='<h2 class="q">'+esc(q.q)+'</h2><p class="hint">'+esc(q.hint)+'</p>'+body+'<div class="nav">'+(index>0?'<button class="btn back" id="backBtn">もどる</button>':"")+'<button class="btn next" id="nextBtn">'+(index===QUESTIONS.length-1?"答えを送る":"次へ")+'</button><p class="err" id="errMsg" style="display:none;color:#d81b60;font-weight:900;font-size:19px;width:100%;text-align:center;margin:0">この質問に答えてから次へ進んでください。</p></div>';
 card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answers[q.id]=b.dataset.value;card.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
 const back=document.getElementById("backBtn");if(back)back.onclick=()=>{save(q);index--;render()};
-document.getElementById("skipBtn").onclick=()=>{delete answers[q.id];advance()};
-document.getElementById("nextBtn").onclick=()=>{save(q);advance()};
+document.getElementById("nextBtn").onclick=()=>{save(q);if(!String(answers[q.id]||"").trim()){document.getElementById("errMsg").style.display="block";var f=document.getElementById("field");if(f)f.focus();return}advance()};
 window.scrollTo({top:0,behavior:"smooth"})}
 function save(q){if(q.type==="single")return;const el=document.getElementById("free");if(el&&el.value.trim())answers[q.id]=el.value.trim();else delete answers[q.id]}
 function advance(){if(index<QUESTIONS.length-1){index++;render()}else submit()}
