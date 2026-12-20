@@ -27,7 +27,7 @@ window.scrollTo({top:0,behavior:"smooth"})}
 function save(q){if(q.type==="single")return;const el=document.getElementById("free");if(el&&el.value.trim())answers[q.id]=el.value.trim();else delete answers[q.id]}
 function advance(){if(index<QUESTIONS.length-1){index++;render()}else submit()}
 async function submit(){document.getElementById("barFill").style.width="100%";document.getElementById("stepText").textContent="送信中です";card.innerHTML='<div class="big">✉️</div><h2 class="q">送っています…</h2>';
-const payload=Object.assign({sent_at:new Date().toISOString(),event:"2026-12-20 鹿児島クリエイター体験DAY"},answers);
+const payload={sent_at:new Date().toISOString(),event:"2026-12-20 鹿児島クリエイター体験DAY",who:answers.name,best:answers.best,fun:answers.phone,hard:answers.address,support:answers.age,support_free:answers.handbook,next:answers.email};
 try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})}catch(e){}
 document.getElementById("stepText").textContent="終わりました";
 card.innerHTML='<div class="big">🎉</div><h2 class="q">ありがとうございました</h2><p class="hint">答えてくれて、とても助かります。</p><div class="nav"><button class="btn next" id="againBtn">次の人が答える</button></div>';
