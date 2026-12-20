@@ -1,171 +1,37 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>12/20 鹿児島 クリエイター体験DAY アンケート</title>
-<style>
-  :root{--ink:#17324f;--sub:#5b7186;--blue:#1479d6;--sky:#eaf5ff;--pink:#ff7aa8;--yellow:#ffd84d;--green:#18a058;--card:#fff;--line:#d7e6f2}
-  *{box-sizing:border-box} body{margin:0;font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:linear-gradient(160deg,#dff2ff 0%,#fff7df 55%,#ffe9f2 100%);min-height:100vh}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  .badge{display:inline-block;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:7px 16px;font-size:15px}
-  h1{font-size:clamp(28px,6vw,42px);line-height:1.25;margin:14px 0 8px}
-  .lead{font-size:19px;line-height:1.7;color:var(--sub);margin:0 0 18px}
-  .bar{height:14px;background:#fff;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:18px 0 8px}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .35s}
-  .step{font-weight:700;color:var(--sub);font-size:16px}
-  .card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px 22px;box-shadow:0 14px 34px rgba(23,50,79,.12);margin-top:14px}
-  .q{font-size:clamp(24px,5vw,34px);line-height:1.4;margin:0 0 8px}
-  .hint{color:var(--sub);font-size:17px;line-height:1.6;margin:0 0 20px}
-  .opts{display:grid;gap:14px}
-  .opt{appearance:none;width:100%;text-align:left;font:inherit;font-size:21px;font-weight:700;line-height:1.45;color:var(--ink);background:var(--sky);border:3px solid transparent;border-radius:20px;padding:18px 20px;cursor:pointer;min-height:72px}
-  .opt small{display:block;font-size:16px;font-weight:400;color:var(--sub);margin-top:4px}
-  .opt[aria-pressed="true"]{background:#fff3c9;border-color:var(--yellow);box-shadow:0 0 0 2px #fff inset}
-  .opt:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
-  textarea,input{width:100%;font:inherit;font-size:20px;line-height:1.6;border:3px solid var(--line);border-radius:18px;padding:16px;background:#fff;color:var(--ink)}
-  textarea{min-height:130px;resize:vertical}
-  .nav{display:flex;gap:14px;margin-top:24px}
-  .btn{appearance:none;border:0;border-radius:999px;font:inherit;font-size:21px;font-weight:800;padding:17px 24px;cursor:pointer;min-height:64px}
-  .next{flex:1;background:var(--blue);color:#fff}
-  .back{background:#fff;color:var(--ink);border:3px solid var(--line)}
-  .skip{background:transparent;color:var(--sub);text-decoration:underline}
-  .note{font-size:16px;line-height:1.7;color:var(--sub);margin-top:18px}
-  .big{font-size:64px;line-height:1;margin:8px 0}
-  .staff{margin-top:28px;background:#fff;border:2px dashed var(--line);border-radius:20px;padding:18px}
-  .staff button{font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--line);background:#fff;padding:12px 18px;cursor:pointer}
-  @media (max-width:560px){.card{padding:22px 16px}.opt{font-size:20px;padding:17px}.nav{flex-wrap:wrap}.back{order:2}.skip{order:3;width:100%}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <span class="badge">12/20 鹿児島 クリエイター体験DAY</span>
-  <h1>今日はありがとうございました</h1>
-  <p class="lead">約2分のアンケートです。大きなボタンを押すだけで答えられます。答えたくない質問は飛ばせます。</p>
-  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
-  <div class="step" id="stepText"></div>
-  <section class="card" id="card" aria-live="polite"></section>
-  <p class="note">障がいの種類や手帳の有無は聞きません。次回も参加しやすくなるよう、あったら助かる配慮だけ教えてください。回答は体験会を良くするためと、希望された方へのお知らせにだけ使います。</p>
-  <div class="staff" id="staffBox" hidden>
-    <strong>スタッフ用</strong>
-    <p class="note">この端末に保存された回答をCSVで取り出せます。</p>
-    <button type="button" id="csvBtn">CSVを取り出す</button>
-    <span id="staffCount"></span>
-  </div>
-</main>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鹿児島クリエイター体験DAY アンケート</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;background:linear-gradient(160deg,#ffe9f2,#fff7df 55%,#dff2ff);color:#2b2140;min-height:100vh}.wrap{max-width:720px;margin:auto;padding:22px 16px 48px;text-align:center}.badge{display:inline-block;background:#2b2140;color:#fff;font-weight:800;border-radius:999px;padding:8px 18px}h1{font-size:clamp(30px,7vw,44px);margin:16px 0 8px}.lead{font-size:19px;line-height:1.7;color:#5b4a73}.bar{height:16px;background:#fff;border-radius:999px;overflow:hidden;margin:20px 0 8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7aa8,#ffb84d);transition:.3s}.step{font-weight:800;color:#7a5af8}.card{background:#fff;border-radius:30px;padding:28px 20px;box-shadow:0 18px 44px rgba(43,33,64,.16);margin-top:14px;text-align:left}.q{font-size:clamp(26px,6vw,36px);line-height:1.4;margin:0 0 8px}.hint{color:#6b5b84;font-size:17px;line-height:1.6;margin:0 0 18px}textarea,input{width:100%;font:inherit;font-size:22px;border:3px solid #ffd1e0;border-radius:20px;padding:18px;background:#fff7fb}textarea{min-height:140px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.opt{font:inherit;font-size:28px;font-weight:900;border:3px solid #ffd1e0;background:#fff2f7;border-radius:24px;padding:28px 10px;cursor:pointer}.opt[aria-pressed=true]{background:#ffe3ee;border-color:#ff7aa8}.nav{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{font:inherit;font-size:22px;font-weight:900;border:0;border-radius:999px;padding:18px 24px;cursor:pointer;min-height:68px}.next{flex:1;background:linear-gradient(90deg,#ff7aa8,#ffb84d);color:#fff}.back{background:#fff;border:3px solid #e7e0f5}.skip{background:none;color:#6b5b84;text-decoration:underline;width:100%}.note{font-size:16px;line-height:1.7;color:#6b5b84;margin-top:18px;text-align:left}.big{font-size:72px;text-align:center}</style></head>
+<body><main class="wrap"><span class="badge">12/20 鹿児島クリエイター体験DAY</span><h1>アンケート</h1><p class="lead">今日はありがとうございました。<br>7つの質問に答えてください。入力は任意です。</p>
+<div class="bar"><i id="barFill"></i></div><div class="step" id="stepText"></div><section class="card" id="card"></section>
+<p class="note">いただいた情報は、体験会のご案内と今後のお知らせにだけ使います。答えたくない項目は飛ばせます。</p></main>
 <script>
-// 回答の送信先（GASのウェブアプリURL）を公開前にここへ入れる。空の間は端末内に保存する。
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbx_rFsjfm5GomqVbg3it9cMZ7YkflP6Zsc2ZBCAUiGQvxTJ5NFvDbp7p7w4ehNcWMlC/exec";
-const QUESTIONS = [
-  {id:"who", type:"single", q:"答えているのは、どなたですか？", hint:"いちばん近いものを1つ選んでください。", options:["本人","家族・支援者と一緒に","家族・支援者"]},
-  {id:"best", type:"multi", q:"今日いちばん楽しかったのは？", hint:"いくつ選んでも大丈夫です。", options:["4コマ漫画づくり","自分のキャラクターづくり","動画づくり","ゲーム","音楽","スタッフと話したこと","その他"]},
-  {id:"fun", type:"single", q:"今日は楽しかったですか？", hint:"今の気持ちに近いものを選んでください。", options:["とても楽しかった","楽しかった","ふつう","少しむずかしかった","楽しめなかった"]},
-  {id:"hard", type:"multi", q:"むずかしかったところは？", hint:"次回、直したいところを教えてください。", options:["文字が小さい","操作が分かりにくい","説明が速い","音が大きい・小さい","まわりがにぎやか","待ち時間が長い","手伝いが足りない","特になし"]},
-  {id:"support", type:"multi", q:"あったら助かる配慮は？", hint:"必要なものだけ選んでください。", options:["もっと大きな文字","ゆっくりした説明","静かな場所","座れる場所","手伝う人","音声で読み上げ","休憩できる場所","特になし"]},
-  {id:"support_free", type:"text", q:"ほかに、あったら助かることは？", hint:"書かなくても大丈夫です。短くて大丈夫です。", placeholder:"例：最初にやり方を見せてほしい"},
-  {id:"next", type:"multi", q:"またやってみたいのは？", hint:"いくつ選んでも大丈夫です。", options:["漫画づくり","動画づくり","音楽づくり","ゲームづくり","キャラクターのグッズ","仕事や日常に使えるAI","その他"]},
-  {id:"continue", type:"single", q:"家や施設でも続けたいですか？", hint:"今の気持ちで大丈夫です。", options:["続けたい","まずは見てみたい","今はいい"]},
-  {id:"news", type:"single", q:"次の体験会のお知らせを受け取りますか？", hint:"公式LINEでお知らせします。", options:["受け取る","受け取らない"]},
-  {id:"comment", type:"text", q:"最後に、伝えたいことはありますか？", hint:"書かなくても大丈夫です。", placeholder:"自由に書いてください"}
-];
-let index = 0;
-const answers = {};
-const card = document.getElementById("card");
-const barFill = document.getElementById("barFill");
-const stepText = document.getElementById("stepText");
-
+const ENDPOINT="https://script.google.com/macros/s/AKfycbx_rFsjfm5GomqVbg3it9cMZ7YkflP6Zsc2ZBCAUiGQvxTJ5NFvDbp7p7w4ehNcWMlC/exec";
+const QUESTIONS=[
+{id:"best",type:"text",q:"今日一番楽しかったことは？",hint:"自由に書いてください。",placeholder:"例：自分のキャラクターが踊ったこと"},
+{id:"name",type:"input",inputType:"text",q:"お名前を教えてください",hint:"氏名を入力してください。任意です。",placeholder:"例：山田 花子",autocomplete:"name"},
+{id:"phone",type:"input",inputType:"tel",q:"電話番号を教えてください",hint:"任意です。",placeholder:"例：090-0000-0000",autocomplete:"tel"},
+{id:"address",type:"input",inputType:"text",q:"住所を教えてください",hint:"任意です。市区町村まででも大丈夫です。",placeholder:"例：鹿児島市〇〇町1-2-3",autocomplete:"street-address"},
+{id:"age",type:"input",inputType:"number",q:"年齢を教えてください",hint:"任意です。数字で入力してください。",placeholder:"例：25"},
+{id:"handbook",type:"single",q:"障害者手帳をお持ちですか？",hint:"どちらか選んでください。任意です。",options:["あり","なし"]},
+{id:"email",type:"input",inputType:"email",q:"メールアドレスを教えてください",hint:"任意です。お知らせをお送りします。",placeholder:"例：example@mail.com",autocomplete:"email"}];
+let index=0;const answers={};const card=document.getElementById("card");
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){
-  const q = QUESTIONS[index];
-  barFill.style.width = Math.round(index / QUESTIONS.length * 100) + "%";
-  stepText.textContent = (index + 1) + " / " + QUESTIONS.length + " 問目";
-  let body = "";
-  if(q.type === "text"){
-    body = '<textarea id="free" placeholder="' + esc(q.placeholder || "") + '">' + esc(answers[q.id] || "") + '</textarea>';
-  } else {
-    const selected = new Set(Array.isArray(answers[q.id]) ? answers[q.id] : (answers[q.id] ? [answers[q.id]] : []));
-    body = '<div class="opts">' + q.options.map(o =>
-      '<button type="button" class="opt" data-value="' + esc(o) + '" aria-pressed="' + selected.has(o) + '">' + esc(o) + '</button>'
-    ).join("") + '</div>';
-  }
-  card.innerHTML = '<h2 class="q">' + esc(q.q) + '</h2><p class="hint">' + esc(q.hint) + '</p>' + body +
-    '<div class="nav">' +
-      (index > 0 ? '<button type="button" class="btn back" id="backBtn">もどる</button>' : '') +
-      '<button type="button" class="btn next" id="nextBtn">' + (index === QUESTIONS.length - 1 ? "答えを送る" : "次へ") + '</button>' +
-      '<button type="button" class="btn skip" id="skipBtn">答えずに進む</button>' +
-    '</div>';
-  card.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
-    const v = btn.dataset.value;
-    if(q.type === "single"){
-      answers[q.id] = v;
-      card.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-    } else {
-      const arr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
-      const at = arr.indexOf(v);
-      if(at >= 0) arr.splice(at, 1); else arr.push(v);
-      answers[q.id] = arr;
-      btn.setAttribute("aria-pressed", String(at < 0));
-    }
-  }));
-  const back = document.getElementById("backBtn");
-  if(back) back.addEventListener("click", () => { saveText(q); index--; render(); });
-  document.getElementById("skipBtn").addEventListener("click", () => { delete answers[q.id]; advance(); });
-  document.getElementById("nextBtn").addEventListener("click", () => { saveText(q); advance(); });
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-function saveText(q){
-  if(q.type !== "text") return;
-  const el = document.getElementById("free");
-  if(el && el.value.trim()) answers[q.id] = el.value.trim(); else delete answers[q.id];
-}
-function advance(){
-  if(index < QUESTIONS.length - 1){ index++; render(); }
-  else submit();
-}
-async function submit(){
-  barFill.style.width = "100%";
-  stepText.textContent = "送信中です";
-  card.innerHTML = '<div class="big">✉️</div><h2 class="q">送っています…</h2><p class="hint">そのまま少し待ってください。</p>';
-  const payload = Object.assign({sent_at:new Date().toISOString(), event:"2026-12-20 鹿児島 クリエイター体験DAY"}, answers);
-  let sent = false;
-  if(ENDPOINT){
-    try{
-      await fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
-      sent = true;
-    }catch(e){ sent = false; }
-  }
-  const key = "kagoshima-survey-2026-12-20";
-  const saved = JSON.parse(localStorage.getItem(key) || "[]");
-  saved.push(Object.assign({}, payload, {sent_to_server:sent}));
-  localStorage.setItem(key, JSON.stringify(saved));
-  stepText.textContent = "終わりました";
-  card.innerHTML = '<div class="big">🎉</div><h2 class="q">ありがとうございました</h2>' +
-    '<p class="hint">答えてくれて、とても助かります。次回をもっと参加しやすくします。</p>' +
-    '<div class="nav"><button type="button" class="btn next" id="againBtn">次の人が答える</button></div>';
-  document.getElementById("againBtn").addEventListener("click", () => {
-    Object.keys(answers).forEach(k => delete answers[k]);
-    index = 0; render();
-  });
-  updateStaff();
-}
-function updateStaff(){
-  if(new URLSearchParams(location.search).get("staff") !== "1") return;
-  document.getElementById("staffBox").hidden = false;
-  const saved = JSON.parse(localStorage.getItem("kagoshima-survey-2026-12-20") || "[]");
-  document.getElementById("staffCount").textContent = " この端末に " + saved.length + " 件";
-}
-document.getElementById("csvBtn").addEventListener("click", () => {
-  const saved = JSON.parse(localStorage.getItem("kagoshima-survey-2026-12-20") || "[]");
-  const cols = ["sent_at","who","best","fun","hard","support","support_free","next","continue","news","comment","sent_to_server"];
-  const cell = v => '"' + String(Array.isArray(v) ? v.join(" / ") : (v ?? "")).replace(/"/g,'""') + '"';
-  const csv = "\ufeff" + cols.join(",") + "\n" + saved.map(r => cols.map(c => cell(r[c])).join(",")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = "鹿児島体験DAY_アンケート回答.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
+function render(){const q=QUESTIONS[index];document.getElementById("barFill").style.width=Math.round(index/QUESTIONS.length*100)+"%";document.getElementById("stepText").textContent=(index+1)+" / "+QUESTIONS.length+" 問目";
+let body="";if(q.type==="text")body='<textarea id="free" placeholder="'+esc(q.placeholder)+'">'+esc(answers[q.id]||"")+'</textarea>';
+else if(q.type==="input")body='<input id="free" type="'+q.inputType+'" autocomplete="'+(q.autocomplete||"")+'" placeholder="'+esc(q.placeholder)+'" value="'+esc(answers[q.id]||"")+'">';
+else body='<div class="opts">'+q.options.map(o=>'<button type="button" class="opt" data-value="'+esc(o)+'" aria-pressed="'+String(answers[q.id]===o)+'">'+esc(o)+'</button>').join("")+'</div>';
+card.innerHTML='<h2 class="q">'+esc(q.q)+'</h2><p class="hint">'+esc(q.hint)+'</p>'+body+'<div class="nav">'+(index>0?'<button class="btn back" id="backBtn">もどる</button>':"")+'<button class="btn next" id="nextBtn">'+(index===QUESTIONS.length-1?"答えを送る":"次へ")+'</button><button class="btn skip" id="skipBtn">答えずに進む</button></div>';
+card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answers[q.id]=b.dataset.value;card.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+const back=document.getElementById("backBtn");if(back)back.onclick=()=>{save(q);index--;render()};
+document.getElementById("skipBtn").onclick=()=>{delete answers[q.id];advance()};
+document.getElementById("nextBtn").onclick=()=>{save(q);advance()};
+window.scrollTo({top:0,behavior:"smooth"})}
+function save(q){if(q.type==="single")return;const el=document.getElementById("free");if(el&&el.value.trim())answers[q.id]=el.value.trim();else delete answers[q.id]}
+function advance(){if(index<QUESTIONS.length-1){index++;render()}else submit()}
+async function submit(){document.getElementById("barFill").style.width="100%";document.getElementById("stepText").textContent="送信中です";card.innerHTML='<div class="big">✉️</div><h2 class="q">送っています…</h2>';
+const payload=Object.assign({sent_at:new Date().toISOString(),event:"2026-12-20 鹿児島クリエイター体験DAY"},answers);
+try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})}catch(e){}
+document.getElementById("stepText").textContent="終わりました";
+card.innerHTML='<div class="big">🎉</div><h2 class="q">ありがとうございました</h2><p class="hint">答えてくれて、とても助かります。</p><div class="nav"><button class="btn next" id="againBtn">次の人が答える</button></div>';
+document.getElementById("againBtn").onclick=()=>{Object.keys(answers).forEach(k=>delete answers[k]);index=0;render()}}
 render();
-updateStaff();
-</script>
-</body>
-</html>
+</script></body></html>
